@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kritika Singh portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Kritika Singh, a computer engineering student in Mumbai. A 3D character at a desk watches the visitor's pointer on a dark plum page with rose and coral light, and turns to the text on scroll. It opens with a short welcome screen. Below are hackathon projects with live 3D models, skills as 3D balls you can push, experience, education, a resume link and contact details. Also: developer portfolio, 3D avatar site, online resume.">
+<meta name="description" content="Kritika Singh, computer engineering student and frontend developer in Mumbai.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Mukta:wght@800&display=swap">
+<style>
+/* Colours: change them here and the whole site follows. The page is dark in every theme. */
+:root{color-scheme:dark;--bg:#180b15;--ink:#ffeee7;--soft:#cdb0b8;--line:#43243a;--main:#74204a;--link:#ff9a78;--pop:#ff7347}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700}h3{font-size:24px;font-weight:700}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+section .wrap{padding-block:clamp(36px,4.4vw,60px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px;border:0;border-radius:8px;background:var(--pop);color:#240c1b;font:700 16px "Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.acts a:not(.btn){font-weight:700;padding-block:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ WELCOME SCREEN ============ -->
+<style>
+#hi{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;background:radial-gradient(60% 60% at 50% 45%,#a8325f,transparent) var(--main);cursor:pointer;transition:transform .75s cubic-bezier(.76,0,.2,1),border-radius .75s;animation:away .5s 12s forwards}
+#hi.open{transform:translateY(-104%);border-radius:0 0 50% 50%/0 0 22vh 22vh}
+#hi b{font:800 clamp(74px,16vw,190px)/1.15 Mukta,"Nirmala UI","Noto Sans Devanagari",sans-serif;color:var(--ink);animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+#hi p{font-size:clamp(20px,3vw,30px);font-weight:700;line-height:1.3;animation:up .6s .12s cubic-bezier(.2,.8,.2,1) both}
+.road{width:min(560px,80vw);height:8px;margin-top:84px;border-radius:9px;background:#ffffff2e;clip-path:inset(-70px -70px -20px 0)}
+.road i{display:block;position:relative;height:8px;border-radius:9px;background:var(--pop);transform:translateX(-100%);transition:transform 1.5s cubic-bezier(.3,.1,.3,1)}
+.road svg{position:absolute;right:-34px;bottom:5px;width:92px}
+#hi button{margin-top:26px;min-height:44px;padding:4px 18px;border:0;background:none;color:var(--ink);font:500 16px "Schibsted Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@keyframes up{from{transform:translateY(36px);opacity:0}}@keyframes away{to{visibility:hidden;opacity:0}}
+html.wait{overflow:hidden}
+</style>
+<div id="hi">
+<b lang="hi">नमस्ते</b><p>Welcome to my portfolio</p>
+<div class="road" role="progressbar" aria-label="Loading"><i><svg viewBox="0 0 92 56" aria-hidden="true"><path fill="#ff7347" d="M48 3h16v7H48z"/><path fill="#fff6f0" d="M6 9h52a4 4 0 0 1 4 4v33H2V13a4 4 0 0 1 4-4z"/><path fill="#fff6f0" d="M62 17h13l13 14v15H62z"/><path fill="#2b1022" d="M66 21h8l9 10H66z"/><path fill="#ff7347" d="M2 34h86v5H2zM25 14h6v5h5v6h-5v5h-6v-5h-5v-6h5z"/><g fill="#2b1022"><circle cx="19" cy="46" r="9"/><circle cx="71" cy="46" r="9"/></g><g fill="#ecd5d0"><circle cx="19" cy="46" r="4"/><circle cx="71" cy="46" r="4"/></g></svg></i></div>
+<button type="button">Skip</button>
+</div>
+<script>
+/* Stays until the 3D is ready, at least 1.9 seconds. A click or any key skips it. */
+{
+  const hi = document.getElementById('hi'), root = document.documentElement, fill = hi.querySelector('.road i'), t0 = performance.now(); let gone = false;
+  const leave = () => { if (gone) return; gone = true; root.classList.remove('wait'); hi.classList.add('open'); hi.inert = true; dispatchEvent(new Event('welcomed')); setTimeout(() => hi.remove(), 900); };
+  window.siteReady = () => setTimeout(() => { fill.style.transition = 'transform .35s'; fill.style.transform = 'none'; setTimeout(leave, 420); }, Math.max(0, 1500 - (performance.now() - t0)));
+  if (location.hash.length > 1 || matchMedia('(prefers-reduced-motion:reduce)').matches) { gone = true; hi.remove(); }
+  else { root.classList.add('wait'); requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.transform = 'translateX(-22%)'; })); hi.addEventListener('click', leave); addEventListener('keydown', leave, { once: true }); setTimeout(leave, 12000); }
+}
+</script>
+
+<!-- ============ HERO AND ABOUT ============ -->
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg)}
+nav{display:flex;gap:0 24px;padding-block:6px}.me{margin-right:auto}nav .me{font-weight:800}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}nav a:hover{color:var(--link)}
+.duo{--h:max(540px,calc(100svh - 56px));position:relative}
+#stage{position:sticky;top:56px;height:var(--h);touch-action:pan-y}
+#stage canvas{display:block;width:100%;height:100%}
+.hero{position:relative;height:var(--h);margin-top:calc(-1*var(--h));pointer-events:none}
+.hero a,.about a{pointer-events:auto}
+h1{position:absolute;inset:27% max(16px,3.4vw) auto;display:flex;justify-content:space-between;font-size:clamp(60px,9.6vw,168px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.say{position:absolute;left:max(18px,3.8vw);top:calc(27% + 11.5vw);width:25vw;font-size:19px;line-height:1.5}
+.go{position:absolute;right:max(18px,3.8vw);top:calc(27% + 11.8vw);width:25vw}
+.about{position:relative;min-height:var(--h);display:grid;align-items:center;pointer-events:none;padding:24px max(16px,4vw) 170px 51vw}
+.about p{font-size:clamp(17px,1.4vw,21px);line-height:1.5;margin-top:14px}
+@media(max-width:820px){
+.duo{display:flex;flex-direction:column;padding-inline:max(16px,4vw)}.hero{display:contents}
+h1{order:1;position:static;justify-content:flex-start;gap:.22em;font-size:clamp(46px,13.4vw,104px);padding-top:18px}
+.say{order:2;position:static;width:auto;font-size:18px;margin-top:12px}.go{order:3;position:relative;right:0;top:0;width:auto;justify-content:flex-start;margin-top:16px}
+#stage{order:4;position:relative;top:0;height:clamp(350px,92vw,620px);margin-inline:min(-16px,-4vw)}
+.about{order:5;min-height:0;padding:32px 0 20px}.nogl #stage{display:none}}
+@media(max-width:600px){nav{justify-content:space-between;gap:0 8px}nav a{font-size:14px}nav .me{display:none}}
+</style>
+<div id="top"></div>
+<div class="bar"><div class="wrap"><nav aria-label="Main"><a class="me" href="#top">Kritika Singh</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></div>
+<div class="duo">
+<div id="stage" role="img" aria-label="3D character with headphones waving from a desk, with a laptop and small models of an ambulance, a submarine, a globe and a food stall"></div>
+<header class="hero">
+<h1><span>Kritika</span> <span>Singh</span></h1>
+<p class="say">Computer Engineering student and frontend developer in Mumbai. I build web apps in React, and I've led teams to national hackathon finals.</p>
+<div class="acts go"><a class="btn" href="https://drive.google.com/file/d/1aybvkpZh7DIUHJayX4I-tEhuc8ajZr8J/view?usp=sharing">View resume</a><a href="https://github.com/kritikasingh-cse">GitHub</a><a href="https://linkedin.com/in/kritika-singh-027641338">LinkedIn</a></div>
+</header>
+<div class="about" id="about"><div>
+<h2>About me</h2>
+<p>I'm in my third year of B.Tech at Universal SkillTech University. Most of what I know about building software I learned at hackathons, with a team, a deadline and a problem worth solving.</p>
+<p>I usually lead the team and build the frontend. That has meant a driver screen for ambulances, a dashboard for students and a canteen app that skips the queue. GrowthTrack finished in the Top 7 of HacXLerate 2026, a challenge by KPMG in India.</p>
+<p>Outside code, I represent women students on the Student Council.</p>
+</div></div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:24px}
+article canvas{display:block;touch-action:pan-y;width:100%;aspect-ratio:16/9;object-fit:cover;background:radial-gradient(circle at 50% 45%,#a8325f,transparent 72%) var(--main);border-radius:10px;margin-bottom:14px}
+.flat3d article canvas{display:none}
+article p{font-size:16px;line-height:1.5}
+article .res{font-size:15px;font-weight:700;color:var(--link);margin-bottom:3px}
+article h3{margin-bottom:5px}
+article .meta{font-size:14.5px;color:var(--soft);margin-top:6px}
+article .acts{gap:0 14px}article .acts a{font-size:15px;padding-block:8px}
+#marg{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center}
+#marg canvas{margin:0;aspect-ratio:2/1}#marg h3{font-size:clamp(34px,4.4vw,52px)}#marg p:not(.res,.meta){font-size:17px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,#marg{grid-template-columns:minmax(0,1fr)}.grid{gap:26px}#marg{gap:14px}#marg canvas{aspect-ratio:16/9}
+article:not(#marg){display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start}
+article:not(#marg) canvas{grid-row:1/9;aspect-ratio:4/5;margin:3px 0 0}}
+</style>
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<div class="grid">
+<article id="marg"><canvas data-k="marg" role="img" aria-label="3D model of an ambulance"></canvas><div>
+<p class="res">Top 50 and Grand Finale, byteBuilt 1.0, Chandigarh University, 2026</p><h3>MARG</h3>
+<p>Helps ambulances and fire engines get through congested Indian cities. It plans routes around traffic, coordinates green corridors with traffic police, and decides who goes first when several emergency vehicles need the same junction. I built the ambulance driver interface.</p>
+<p class="meta">Team leader and frontend developer, team of four. React, FastAPI, PostgreSQL, WebSockets.</p></div></article>
+
+<article id="growthtrack"><canvas data-k="growthtrack" role="img" aria-label="3D model of a campus building"></canvas>
+<p class="res">Top 7, HacXLerate 2026, challenge by KPMG in India</p><h3>GrowthTrack</h3>
+<p>A campus analytics platform for student success, with separate dashboards for administrators, faculty and students. We presented it in the national Grand Finale as Team Glitch Hunters.</p>
+<p class="meta">Team leader, team of five. I designed the student dashboard. React.</p></article>
+
+<article id="abyss"><canvas data-k="abyss" role="img" aria-label="3D model of a submarine"></canvas>
+<p class="res">Top 50 nationally, HackOcean 2026</p><h3>ABYSS</h3>
+<p>A website for a fictional deep sea exploration company, with animated pages, expedition packages and a contact flow that carries your chosen package into the message.</p>
+<p class="meta">Built with one teammate. React, Vite, Tailwind CSS, Framer Motion, React Router.</p>
+<div class="acts"><a href="https://abyss-hackocean.vercel.app">Open the live site</a><a href="https://github.com/kritikasingh-cse/abyss-hackocean">View the code</a></div></article>
+
+<article id="canteen"><canvas data-k="canteen" role="img" aria-label="3D model of a canteen stall"></canvas>
+<p class="res">Third-year mini project, Universal SkillTech University</p><h3>Smart Canteen</h3>
+<p>A web app for ordering canteen food ahead of time, so students can skip the queue.</p>
+<p class="meta">Frontend developer, team of three. React, Supabase.</p></article>
+
+<article id="inventrix"><canvas data-k="inventrix" role="img" aria-label="3D model of a warehouse with a conveyor"></canvas>
+<p class="res">Grand Finale, Inventrix Hackathon</p><h3>Inventrix</h3>
+<p>An AI-powered automation system for smart warehouses.</p><p class="meta">Team leader.</p></article>
+
+<article id="fineflex"><canvas data-k="fineflex" role="img" aria-label="3D model of rising bars and a coin"></canvas>
+<p class="res">Finalist, MumbaiHacks 2025</p><h3>Fineflex</h3>
+<p>A concept for an AI-powered money guide that tracks expenses and recommends ways to save.</p></article>
+
+<article id="planetpulse"><canvas data-k="planetpulse" role="img" aria-label="3D model of a globe"></canvas>
+<p class="res">Code2Career AI hackathon, 2026</p><h3>PlanetPulse</h3>
+<p>A carbon footprint tracker, built and submitted within a 12-hour hackathon on the web development track.</p></article>
+</div></div></section>
+
+<!-- ============ SKILLS ============ -->
+<style>
+#skills{background:#240f1f}
+#skills .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:12px 32px;align-items:center}
+#skills h3{font-size:16px;font-weight:500;letter-spacing:0;color:var(--link);margin:18px 0 4px}#skills p{font-size:19px;font-weight:500;line-height:1.5}
+#balls{height:clamp(320px,38vw,470px);touch-action:pan-y}#balls canvas{display:block;width:100%;height:100%}
+.nogl #balls{display:none}
+@media(max-width:700px){#skills .wrap{grid-template-columns:minmax(0,1fr)}#balls{height:88vw}}
+</style>
+<section id="skills"><div class="wrap"><div><h2>Skills</h2>
+<h3>Web development</h3><p>React, JavaScript, HTML, CSS, Tailwind CSS, Framer Motion, Vite</p>
+<h3>Languages, data and tools</h3><p>Python, Java, C, C++, MySQL, Supabase, Git, GitHub, VS Code</p>
+<h3>Used across my team projects</h3><p>FastAPI, Express, PostgreSQL, Prisma, WebSockets, OpenAI API</p></div>
+<div id="balls" role="img" aria-label="3D balls, one for each skill listed here"></div>
+</div></section>
+
+<!-- ============ EXPERIENCE ============ -->
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin-top:22px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.nums b{display:block;font-weight:800;font-size:clamp(40px,5vw,62px);line-height:1;letter-spacing:-.04em;color:var(--link);margin-bottom:8px}
+.nums p{font-size:15px;line-height:1.45;color:var(--soft)}.nums strong{display:block;color:var(--ink);font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+.cols h3{font-size:22px}dl{margin:0}dt{font-weight:700;font-size:16px;line-height:1.35;margin-top:12px}dd{margin:1px 0 0;color:var(--soft);font-size:15px;line-height:1.45}
+@media(max-width:800px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:561px) and (max-width:800px){.cols>:last-child{grid-column:1/-1}.cols>:last-child dl{columns:2;column-gap:28px}.cols dd{break-before:avoid}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="wrap"><h2>Experience and education</h2>
+<div class="nums">
+<div><b>8.45</b><p><strong>CGPA, B.Tech in Computer Engineering</strong>Universal SkillTech University, Mumbai, 2024 to 2028</p></div>
+<div><b>85%</b><p><strong>HSC, Class 12</strong>Thakur Vidya Mandir High School, 2022 to 2024. HSC topper award.</p></div>
+<div><b>92</b><p><strong>Percentile in MHT-CET</strong></p></div>
+<div><b>89/100</b><p><strong>Workshop Practice</strong>Award for the highest marks</p></div>
+</div>
+<div class="cols">
+<div><h3>Work</h3><dl>
+<dt>Billing Assistant, Gautam Enterprises</dt><dd>2024 to present. Billing, record keeping and Excel work.</dd>
+<dt>Customer Support Intern, Reliance Jio Infocomm</dt><dd>2022 to 2024. Handled customer queries and support.</dd></dl></div>
+<div><h3>Leadership</h3><dl>
+<dt>Lady Representative, Student Council</dt><dd>2026 to 2027, for Girls Connect</dd>
+<dt>Joint Sports Secretary, Student Council</dt><dd>2025 to 2026</dd>
+<dt>Organising Head, Student Council</dt><dd>2024 to 2025</dd>
+<dt>Team Leader, Team Underscore</dt><dd>Nominated by the university for Smart India Hackathon 2026</dd></dl></div>
+<div><h3>Competitions and community</h3><dl>
+<dt>Srujan BKBCK Mega Hackathon 2026</dt><dd>Grand Finale, Team Aura ++</dd>
+<dt>e-Yantra Robotics Competition, IIT Bombay</dt><dd>Selected for Stage 2</dd>
+<dt>Event Coordinator</dt><dd>Bug Bounty events and student activities</dd>
+<dt>IEEE student member</dt><dd>Attended the IEEE GitHub hands-on workshop</dd>
+<dt>Sports</dt><dd>Medals in sports competitions</dd></dl></div>
+</div></div></section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+#contact{background:radial-gradient(60% 120% at 70% 50%,#a8325f,transparent) var(--main);color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px 40px;align-items:center}
+#contact p{margin-top:8px;font-size:18px;line-height:1.5}
+@media(max-width:800px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.mail{display:inline-block;font-weight:800;font-size:clamp(22px,3.9vw,48px);letter-spacing:-.03em;line-height:1.2;margin:0 0 14px;overflow-wrap:anywhere}
+</style>
+<section id="contact"><div class="wrap"><div><h2>Contact</h2>
+<p>I'm looking for internships in software engineering, frontend, full stack and web development.</p></div>
+<div><a class="mail" href="mailto:kritika.singh@ustu.edu.in">kritika.singh@ustu.edu.in</a>
+<div class="acts"><button class="btn" id="copy" type="button">Copy email</button><a href="https://drive.google.com/file/d/1aybvkpZh7DIUHJayX4I-tEhuc8ajZr8J/view?usp=sharing">Resume</a><a href="https://linkedin.com/in/kritika-singh-027641338">LinkedIn</a><a href="https://github.com/kritikasingh-cse">GitHub</a><a href="https://www.instagram.com/_kritika_singh_04_/">Instagram</a><a href="#top">Back to top</a></div></div>
+</div></section>
+
+<script>
+{
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('kritika.singh@ustu.edu.in'); btn.textContent = 'Email copied'; }
+    catch { btn.textContent = 'Select the address above to copy'; }
+    setTimeout(() => { btn.textContent = 'Copy email'; }, 2500);
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  // let the welcome screen paint first, then build the 3D
+  setTimeout(() => { try { build(); } catch (e) { document.documentElement.classList.add('flat3d', 'nogl'); } siteReady(); }, 60);
+
+  function build() {
+    const T = THREE, still = matchMedia('(prefers-reduced-motion:reduce)').matches, stage = document.getElementById('stage');
+    const make = (host) => { const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.setPixelRatio(Math.min(devicePixelRatio, 2)); host.append(r.domElement); return r; };
+    const R = make(stage);
+
+    // ---- materials and shape helpers ----
+    const mat = (c, o) => new T.MeshStandardMaterial({ color: c, roughness: .75, ...o });
+    const linear = o => { for (const m of Object.values(o)) { m.color.convertSRGBToLinear(); m.emissive.convertSRGBToLinear(); } };
+    const M = { white: mat('#fff6f0'), clay: mat('#ecd5d0'), road: mat('#74b5b5'), pop: mat('#ff6a3a'), popD: mat('#d84a1d'), ink: mat('#2b1022'), glass: mat('#6cc0c8', { roughness: .2 }), glow: mat('#ffe2a8', { emissive: '#ffc76b', emissiveIntensity: .5 }), water: mat('#1a9095', { roughness: .12, transparent: true, opacity: .55 }), pool: mat('#053f44'), go: mat('#39e08a', { emissive: '#1fcf74', emissiveIntensity: .8 }), stop: mat('#ff4a4a', { emissive: '#ff2020', emissiveIntensity: .7 }) };
+    linear(M);
+    const put = (g, m, p, x, y, z) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+    // box with soft corners; y is its base
+    const box = (p, m, w, h, d, x = 0, y = 0, z = 0, r = .06) => {
+      r = Math.min(r, w / 3, h / 3, d / 3); const a = w / 2 - r, b = d / 2 - r, s = new T.Shape();
+      s.moveTo(-a, -b); s.lineTo(a, -b); s.lineTo(a, b); s.lineTo(-a, b);
+      const g = new T.ExtrudeGeometry(s, { depth: h - 2 * r, bevelThickness: r, bevelSize: r, bevelSegments: 3 });
+      g.rotateX(-Math.PI / 2); g.translate(0, r, 0); return put(g, m, p, x, y, z);
+    };
+    const cyl = (p, m, r1, r2, h, x, y, z, n = 32) => put(new T.CylinderGeometry(r1, r2, h, n), m, p, x, y + h / 2, z);
+    const ball = (p, m, r, x, y, z) => put(new T.SphereGeometry(r, 40, 28), m, p, x, y, z);
+    const grp = (x, y, z, ry = 0) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; return g; };
+    const windows = (p, m, w, h, d, cols, rows, y0) => { for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const u = (i + .5) / cols - .5, y = y0 + j * (h - y0) / rows; box(p, m, w / cols * .5, .24, .05, u * w * .92, y, d / 2, .01); box(p, m, .05, .24, d / cols * .5, w / 2, y, u * d * .92, .01); } };
+
+    // ---- project models ----
+    const models = {};
+    { const g = models.marg = grp(0, .3, 0); // ambulance, faces +x
+      box(g, M.white, 1.5, .95, .95, -.25, .22, 0, .1); box(g, M.white, .75, .78, .9, .72, .22, 0, .1);
+      box(g, M.pop, 1.52, .14, .97, -.25, .5, 0, .02); box(g, M.pop, .76, .1, .92, .72, .5, 0, .02);
+      box(g, M.ink, .05, .26, .7, 1.08, .64, 0, .015); box(g, M.ink, .4, .24, .92, .78, .65, 0, .015); box(g, M.pop, .16, .16, .7, .3, 1.17, 0, .05);
+      for (const z of [.48, -.48]) { box(g, M.pop, .36, .11, .03, -.3, .84, z, .01); box(g, M.pop, .11, .36, .03, -.3, .715, z, .01); }
+      for (const x of [-.65, .7]) for (const z of [.42, -.42]) { const w = put(new T.CylinderGeometry(.23, .23, .18, 28), M.ink, g, x, .23, z), c = put(new T.CylinderGeometry(.1, .1, .2, 20), M.clay, g, x, .23, z); w.rotation.x = c.rotation.x = Math.PI / 2; } }
+    { const g = models.growthtrack = grp(-3.5, .3, -3.4); // campus
+      box(g, M.clay, 4, .16, 3, 0, 0, 0); box(g, M.white, 3.6, 1.5, 1.7, 0, .16, -.3); box(g, M.white, 1.2, 2.5, 1.9, 0, .16, -.2);
+      box(g, M.pop, 3.75, .14, 1.85, 0, 1.66, -.3, .04);
+      const roof = put(new T.ConeGeometry(1.05, .8, 4), M.pop, g, 0, 3.06, -.2); roof.rotation.y = Math.PI / 4;
+      const face = put(new T.CylinderGeometry(.32, .32, .06, 32), M.ink, g, 0, 2.15, .77); face.rotation.x = Math.PI / 2; box(g, M.white, .04, .22, .03, 0, 2.14, .81, .01); box(g, M.white, .16, .04, .03, .07, 2.13, .81, .01);
+      for (const s of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) box(g, M.glass, .22, .36, .05, s * (.85 + i * .38), .42 + j * .6, .56, .01);
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) box(g, M.glass, .05, .36, .24, 1.8, .42 + j * .6, -.85 + i * .5, .01);
+      box(g, M.glow, .42, .75, .06, 0, .16, .76, .01); for (const x of [-.42, .42]) cyl(g, M.white, .07, .07, .95, x, .16, 1.05); box(g, M.white, 1.15, .12, .5, 0, 1.1, .95, .03); box(g, M.white, 1.2, .1, .5, 0, .12, 1.15, .02); }
+    { const g = models.abyss = grp(3.5, .28, 3.6, -.5); // submarine
+      const hull = put(new T.SphereGeometry(.72, 40, 28), M.pop, g, 0, .5, 0); hull.scale.set(1.75, .95, .95);
+      box(g, M.popD, .8, .55, .5, -.1, .98, 0, .12); cyl(g, M.white, .05, .05, .6, -.2, 1.45, 0); box(g, M.white, .3, .1, .1, -.1, 2, 0, .03);
+      const nose = ball(g, M.glass, .4, 1, .52, 0); nose.scale.x = .8;
+      for (const s of [1, -1]) for (const x of [-.45, .02, .48]) { const o = put(new T.CylinderGeometry(.17, .17, .08, 28), M.white, g, x, .56, s * (.67 - x * x * .13)), i = put(new T.CylinderGeometry(.115, .115, .1, 28), M.ink, g, x, .56, s * (.675 - x * x * .13)); o.rotation.x = i.rotation.x = Math.PI / 2; }
+      box(g, M.popD, .4, .9, .08, -1.25, .08, 0, .03); box(g, M.popD, .4, .08, .9, -1.25, .48, 0, .03); }
+    { const g = models.canteen = grp(-2.7, .3, 3.3); // food stall
+      box(g, M.clay, 2.6, .12, 2, 0, 0, 0); box(g, M.white, 1.9, .75, .9, 0, .12, -.1); box(g, M.pop, 2.05, .1, 1.1, 0, .87, -.05, .03); box(g, M.white, 1.9, 1.75, .1, 0, .12, -.55);
+      for (const x of [-.9, .9]) cyl(g, M.white, .05, .05, 1.75, x, .12, .5);
+      for (let i = 0; i < 7; i++) { const a = box(g, i % 2 ? M.white : M.pop, .32, .1, 1.6, (i - 3) * .315, 1.92, .12, .02); a.rotation.x = .2; }
+      cyl(g, M.ink, .17, .14, .2, -.55, .97, .1); ball(g, M.glow, .15, -.55, 1.18, .1); cyl(g, M.glass, .09, .07, .26, 0, .97, .15); cyl(g, M.glass, .09, .07, .26, .24, .97, .05); box(g, M.ink, .3, .22, .22, .65, .97, .1, .04);
+      for (const x of [-.6, .1, .8]) { cyl(g, M.ink, .03, .03, .4, x, .12, .8); cyl(g, M.pop, .16, .16, .08, x, .5, .8); } }
+    { const g = models.inventrix = grp(3.5, .3, -2.9); // warehouse
+      box(g, M.clay, 4, .12, 3, 0, 0, 0); box(g, M.white, 3, 1.5, 1.7, -.2, .12, -.5);
+      for (let i = 0; i < 4; i++) { const s = new T.Shape(); s.moveTo(-.37, 0); s.lineTo(.37, 0); s.lineTo(-.37, .5); const e = new T.ExtrudeGeometry(s, { depth: 1.7, bevelEnabled: false }); put(e, M.pop, g, -1.33 + i * .75, 1.62, -1.35); }
+      for (const x of [-1.05, .15]) { box(g, M.ink, .85, .95, .06, x, .12, .36, .01); for (let k = 0; k < 2; k++) box(g, M.clay, .85, .06, .08, x, .86 - k * .16, .37, .01); }
+      box(g, M.ink, 3, .16, .5, .1, .42, 1.05, .04); for (const x of [-1.2, .1, 1.4]) box(g, M.clay, .1, .32, .4, x, .12, 1.05, .02);
+      g.userData.crates = [-1.1, -.1, .9].map((x, i) => box(g, i % 2 ? M.white : M.pop, .4, .36, .36, x, .58, 1.05, .04)); }
+    { const g = models.fineflex = grp(5, .3, -5.4); // bars and coin
+      [.6, 1.1, 1.7, 2.4].forEach((h, i) => box(g, i === 3 ? M.pop : M.white, .42, h, .6, -.85 + i * .55, 0, 0, .05));
+      const c = new T.Group(); c.position.set(-.55, 2.1, 0); g.add(c); g.userData.coin = c;
+      const a = put(new T.CylinderGeometry(.42, .42, .12, 40), M.pop, c, 0, 0, 0), b = put(new T.CylinderGeometry(.31, .31, .15, 40), M.glow, c, 0, 0, 0); a.rotation.x = b.rotation.x = Math.PI / 2; }
+    { const g = models.planetpulse = grp(-5.1, .3, 5.2); // globe
+      cyl(g, M.white, .5, .6, .2, 0, 0, 0); cyl(g, M.white, .08, .08, .5, 0, .2, 0);
+      const w = new T.Group(); w.position.y = 1.35; g.add(w); g.userData.globe = w; ball(w, M.glass, .75, 0, 0, 0);
+      for (const [la, lo, r] of [[.6, 0, .32], [.1, .5, .3], [-.5, .3, .22], [.7, 1.8, .4], [.3, 2.5, .3], [-.4, 3.5, .28], [.5, 4.2, .34], [-.1, 4.9, .3], [-.8, 5.4, .2]]) { const b = ball(w, M.white, r, .5 * Math.cos(la) * Math.cos(lo), .5 * Math.sin(la), .5 * Math.cos(la) * Math.sin(lo)); b.castShadow = false; }
+      const ring = put(new T.TorusGeometry(.98, .045, 12, 64), M.pop, g, 0, 1.35, 0); ring.rotation.set(1.2, .35, 0); }
+
+    // ---- lights ----
+    const lights = (s, n) => { s.add(new T.HemisphereLight('#ffffff', '#c98fa0', .8)); const d = new T.DirectionalLight('#fff3e6', .75); d.position.set(4, 11, 9); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -n, right: n, top: n, bottom: -n, near: .1, far: 40 }); d.shadow.normalBias = .03; d.shadow.radius = 4; s.add(d); };
+
+    // ---- project pictures: live 3D, they turn as you scroll and follow the pointer ----
+    { const P = new T.WebGLRenderer({ antialias: true, alpha: true }); P.outputEncoding = T.sRGBEncoding; P.shadowMap.enabled = true; P.shadowMap.type = T.PCFSoftShadowMap; P.setSize(1100, 688, false);
+      const s = new T.Scene(); lights(s, 5); const fl = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: .3 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl);
+      const cam = new T.PerspectiveCamera(24, 1.6, .1, 100), shots = [];
+      for (const c of document.querySelectorAll('article canvas')) { const m = models[c.dataset.k].clone(), holder = new T.Group(); m.position.set(0, 0, 0); m.rotation.y = 0;
+        const bb = new T.Box3().setFromObject(m), mid = bb.getCenter(new T.Vector3()), r = bb.getSize(new T.Vector3()).length() / 2; m.position.set(-mid.x, 0, -mid.z); holder.add(m); holder.visible = false; s.add(holder);
+        c.width = 1100; c.height = 688; const o = { c, holder, y: mid.y, r, g: c.getContext('2d'), aim: 0, now: null, hand: 0, first: true }; shots.push(o);
+        c.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const b = c.getBoundingClientRect(); o.hand = ((e.clientX - b.left) / b.width - .5) * 2.4; wake(); } }); c.addEventListener('pointerleave', () => { o.hand = 0; wake(); }); }
+      const shoot = (o) => { o.holder.visible = true; o.holder.rotation.y = o.now; cam.position.set(.75, .55, 1.1).normalize().multiplyScalar(o.r * 5.3); cam.position.y += o.y; cam.lookAt(0, o.y, 0); P.render(s, cam); o.g.clearRect(0, 0, 1100, 688); o.g.drawImage(P.domElement, 0, 0); o.holder.visible = false; o.first = false; };
+      let busy = false; const wake = () => { if (!busy) { busy = true; requestAnimationFrame(tick); } };
+      const tick = () => { busy = false; for (const o of shots) { const b = o.c.getBoundingClientRect(), near = b.bottom > -50 && b.top < innerHeight + 50; if (!near && !o.first) continue;
+          o.aim = (still ? 0 : ((b.top + b.height / 2) / innerHeight - .5) * -.9 * (near ? 1 : 0)) + o.hand; if (o.now === null) o.now = o.aim; const d = o.aim - o.now;
+          if (o.first || Math.abs(d) > .003) { o.now += still ? d : d * .16; shoot(o); if (!still && Math.abs(d) > .003) wake(); } } };
+      addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); tick(); }
+
+    // ---- the character: change skin, hair and hoodie colours here ----
+    const K = { skin: mat('#c98058', { roughness: .55 }), hair: mat('#2a1217', { roughness: .42 }), hairHi: mat('#4a2226', { roughness: .42 }), hood: mat('#f2dfd6', { roughness: .9 }), hoodD: mat('#d9bdb6', { roughness: .9 }), eye: mat('#ffffff', { roughness: .15 }), iris: mat('#3a1a12', { roughness: .1 }), lip: mat('#a8433f', { roughness: .5 }), blush: mat('#e0664f', { transparent: true, opacity: .3 }), desk: mat('#8f2f59', { roughness: .6 }), lap: mat('#e9dcdc', { roughness: .35, metalness: .25 }) };
+    linear(K);
+    const V = (a) => a.map(p => new T.Vector3(...p));
+    // tube along points whose thickness follows a list of radii
+    const lock = (p, m, pts, radii, flat = 1) => { const c = new T.CatmullRomCurve3(V(pts)), n = 40, k = 16, g = new T.TubeGeometry(c, n, 1, k), a = g.attributes.position, q = new T.Vector3();
+      for (let i = 0; i <= n; i++) { const u = i / n * (radii.length - 1), j = Math.min(radii.length - 2, Math.floor(u)), f = u - j, s = f * f * (3 - 2 * f), r = radii[j] * (1 - s) + radii[j + 1] * s, o = c.getPointAt(i / n); for (let h = 0; h <= k; h++) { const x = i * (k + 1) + h; q.fromBufferAttribute(a, x).sub(o).multiplyScalar(r); a.setXYZ(x, o.x + q.x, o.y + q.y, o.z + q.z * flat); } }
+      g.computeVertexNormals(); return put(g, m, p, 0, 0, 0); };
+    const egg = (p, m, r, x, y, z, sx, sy, sz) => { const o = ball(p, m, r, x, y, z); o.scale.set(sx, sy, sz); return o; };
+
+    const S = new T.Scene(), me = new T.Group(), head = grp(0, .95, 0); S.add(me); me.add(head);
+    // glowing disc behind her
+    let disc;
+    { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), gr = g.createRadialGradient(256, 256, 30, 256, 256, 256); gr.addColorStop(0, '#e0567a'); gr.addColorStop(.45, '#a02e5c'); gr.addColorStop(1, 'rgba(116,32,74,0)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; const d = new T.Mesh(new T.PlaneGeometry(10.5, 10.5), new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false })); d.position.set(0, .7, -4); me.add(d); disc = d; }
+    // face
+    egg(head, K.skin, 1, 0, 0, 0, .95, 1.04, .92); egg(head, K.skin, .1, 0, -.14, .96, 1, .85, .9);
+    const eyes = [], lids = []; for (const s of [-1, 1]) {
+      const e = grp(s * .35, .06, .77, s * .2); head.add(e); lids.push(e); egg(e, K.eye, .2, 0, 0, 0, 1, 1.12, .55);
+      const i = new T.Group(); e.add(i); eyes.push(i); egg(i, K.iris, .125, 0, 0, .075, 1, 1.1, .4); egg(i, K.eye, .035, .045, .055, .128, 1, 1, .5);
+      lock(e, K.hair, [[-.19, .13, .06], [0, .235, .09], [.19, .13, .06], [.19 + s * .035, .13, .04]], [.012, .034, .034, .01]);
+      lock(head, K.hair, [[s * .2, .5, .82], [s * .38, .535, .755], [s * .56, .42, .695]], [.018, .028, .01]);
+      const b = egg(head, K.blush, .17, s * .55, -.24, .69, 1, .62, .3); b.rotation.y = s * .65; b.castShadow = false; }
+    lock(head, K.lip, [[-.24, -.4, .82], [-.1, -.485, .81], [.1, -.485, .81], [.24, -.4, .82]], [.018, .036, .036, .018]);
+    // hair: cap, back volume, side parting
+    const cap = put(new T.SphereGeometry(1.1, 48, 32, 0, Math.PI * 2, 0, Math.PI * .56), K.hair, head, 0, .05, -.1); cap.rotation.x = -.62; K.hair.side = T.DoubleSide;
+    egg(head, K.hair, 1, 0, -.35, -.5, 1.12, 1.35, .68);
+    for (const [x, z] of [[-.95, -.35], [-.6, -.6], [-.2, -.7], [.2, -.7], [.6, -.6], [.95, -.35]]) lock(head, x * 10 % 4 ? K.hair : K.hairHi, [[x * .8, .1, z], [x * 1.12, -.9, z], [x * 1.1, -1.7, z + .1], [x * .95, -2.25, z + .2]], [.3, .4, .34, .03]);
+    for (const [s, m, a, b, c, r] of [[-1, K.hair, [.24, 1.02, .5], [-.35, .84, .8], [-.86, .3, .56], .2], [-1, K.hairHi, [.22, 1.08, .4], [-.5, .86, .62], [-.97, .2, .4], .17], [1, K.hair, [.2, 1.02, .5], [.62, .8, .66], [.92, .28, .5], .19], [1, K.hairHi, [.22, 1.08, .38], [.72, .8, .5], [1, .2, .34], .15]]) lock(head, m, [a, b, c, [s * 1.02, -.5, .42], [s * .93, -1.25, .52], [s * .8, -1.62, .56]], [.05, r, r * .95, r * .9, r * .8, .02], .8);
+    // headphones
+    { const b = put(new T.TorusGeometry(1.17, .075, 16, 60, Math.PI), M.pop, head, 0, .06, -.12); b.scale.y = 1.04; for (const s of [-1, 1]) { const a = put(new T.CylinderGeometry(.33, .33, .2, 40), M.pop, head, s * 1.14, .0, -.08), c = put(new T.CylinderGeometry(.35, .35, .12, 40), M.ink, head, s * 1.03, 0, -.08), d = put(new T.CylinderGeometry(.17, .17, .22, 32), M.white, head, s * 1.15, 0, -.08); a.rotation.z = c.rotation.z = d.rotation.z = Math.PI / 2; } }
+    // neck and hoodie
+    cyl(me, K.skin, .3, .36, .8, 0, -.55, -.08); const body = new T.Group(); me.add(body);
+    { const pr = [[0, -2.9], [1.18, -2.9], [1.24, -2.2], [1.2, -1.5], [1.08, -1.08], [.8, -.78], [.45, -.6], [.3, -.55]].map(p => new T.Vector2(...p)); const g = new T.LatheGeometry(new T.SplineCurve(pr).getPoints(50), 56); const o = put(g, K.hood, body, 0, 0, -.1); o.scale.z = .66; K.hood.side = T.DoubleSide; }
+    { const c = put(new T.TorusGeometry(.5, .17, 20, 48), K.hoodD, body, 0, -.62, -.04); c.rotation.x = 1.25; c.scale.set(1.1, .95, 1); }
+    for (const s of [-1, 1]) { lock(body, M.pop, [[s * .2, -.72, .47], [s * .24, -1.05, .68], [s * .21, -1.45, .76]], [.028, .028, .028]); ball(body, M.pop, .045, s * .21, -1.48, .765); }
+    lock(body, K.hood, [[.95, -1.12, -.1], [1.42, -1.6, 0], [1.5, -2.15, .35], [1, -2.4, .95]], [.36, .37, .33, .25]);
+    // raised arm and hand
+    const arm = grp(-1.02, -1.14, -.05); me.add(arm); lock(arm, K.hood, [[.12, 0, 0], [-.42, -.42, .12], [-.8, -.5, .3], [-.92, .05, .42], [-.94, .3, .42]], [.36, .37, .36, .28, .27]); { const c = put(new T.TorusGeometry(.23, .08, 14, 32), K.hoodD, arm, -.94, .32, .42); c.rotation.x = Math.PI / 2; }
+    const hand = grp(-.94, .38, .42); arm.add(hand); egg(hand, K.skin, .27, 0, .24, 0, .95, 1.05, .52); [[-.19, .5, .22, -.2], [-.065, .56, .27, -.06], [.065, .55, .25, .07], [.18, .48, .2, .22]].forEach(([x, y, l, a]) => lock(hand, K.skin, [[x * .85, .35, 0], [x, y, .01], [x + Math.sin(a) * l, y + l, .03]], [.075, .078, .06])); [[-.19, .5, .22, -.2], [-.065, .56, .27, -.06], [.065, .55, .25, .07], [.18, .48, .2, .22]].forEach(([x, y, l, a]) => ball(hand, K.skin, .062, x + Math.sin(a) * l, y + l, .03)); lock(hand, K.skin, [[.12, .12, .02], [.3, .24, .06], [.38, .4, .08]], [.09, .085, .07]); ball(hand, K.skin, .071, .38, .4, .08);
+    // desk, laptop, mug and project toys
+    const table = new T.Group(); S.add(table);
+    box(table, K.desk, 34, .3, 3.4, 0, -2.95, 1, .1);
+    const lap = grp(.12, -2.65, 1.45); table.add(lap); box(lap, K.lap, 2.15, .08, 1.3, 0, 0, -.15, .03); { const l = grp(0, .06, .5); l.rotation.x = .2; lap.add(l); box(l, K.lap, 2.15, 1.36, .07, 0, 0, 0, .03); const d = put(new T.CylinderGeometry(.15, .15, .04, 32), M.pop, l, 0, .72, .04); d.rotation.x = Math.PI / 2; }
+    { const g = grp(1.72, -2.65, 1.75); table.add(g); cyl(g, M.pop, .2, .17, .42, 0, 0, 0); const h = put(new T.TorusGeometry(.12, .035, 12, 28), M.pop, g, .22, .22, 0); cyl(g, M.ink, .17, .17, .02, 0, .405, 0); }
+    const toys = []; for (const [k, x, z, s, r] of [['marg', -2.15, 1.7, .62, -.45], ['abyss', 2.75, 1.5, .55, -.6], ['planetpulse', -3.4, 1.1, .5, 0], ['canteen', 3.95, .9, .42, -.35]]) { const g = models[k].clone(); g.position.set(x, -2.65, z); g.scale.setScalar(s); g.rotation.y = r; table.add(g); toys.push([k, g]); }
+    // light: warm key, coral and rose edges, laptop glow, and a light that follows the pointer
+    S.add(new T.HemisphereLight('#ffe9e0', '#8a3a5c', .55)); const key = new T.DirectionalLight('#fff0e4', .85); key.position.set(-3, 5, 7); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -6, right: 6, top: 5, bottom: -5 }); key.shadow.normalBias = .03; key.shadow.radius = 5; S.add(key);
+    for (const [c, i, x, y, z] of [['#ff6a3a', 1.5, 6, 3, -5], ['#ff4f8f', 1.3, -6, 3, -5]]) { const l = new T.DirectionalLight(c, i); l.position.set(x, y, z); S.add(l); }
+    const glowL = new T.PointLight('#ffd9c8', .5, 5); glowL.position.set(.1, -1.5, 1.6); me.add(glowL); const follow = new T.PointLight('#ff8f6a', .7, 9); S.add(follow);
+
+    const cam = new T.PerspectiveCamera(24, 1, 1, 60); let W = 1, H = 1, span = 1, px = 0, py = 0, hx = 0, hy = 0, t = 0, last = 0, seen = true, waveAt = .6, blinkAt = 2.4;
+    const wide = matchMedia('(min-width:821px)');
+    const pose = (dt) => {
+      const e = Math.min(1, dt * 6), raw = wide.matches ? Math.max(0, Math.min(1, scrollY / (H * .85))) : 0, p = raw * raw * (3 - 2 * raw);
+      hx += (px * (1 - p) + .55 * p - hx) * e; hy += (py * (1 - p) + .05 * p - hy) * e;
+      me.position.x = table.position.x = -span * .235 * p; for (const [k, g] of toys) if (g.position.x > 0) g.position.x = (k === "abyss" ? 2.75 : 3.95) + p * .7; me.rotation.y = .3 * p + hx * .06;
+      head.rotation.set(hy * .28 + Math.sin(t * 1.1) * .012, hx * .5, -hx * .06); for (const i of eyes) i.position.set(hx * .055, -hy * .05, 0);
+      const since = t - blinkAt, sh = since > 0 && since < .16 ? .12 : 1; if (since > .16) blinkAt = t + 2 + (Math.sin(t * 7) + 1) * 1.6; for (const l of lids) l.scale.y = sh;
+      const w = t - waveAt, on = w > 0 && w < 2.4 ? Math.sin(w / 2.4 * Math.PI) : 0; if (w > 9) waveAt = t; hand.rotation.z = Math.sin(w * 9) * .36 * on; arm.rotation.z = -.05 * on;
+      const br = Math.sin(t * 1.5) * .012; body.scale.set(1 + br * .5, 1, 1 + br); head.position.y = .95 + br * 1.4;
+      follow.position.set(hx * 4, 1 - hy * 3, 4);
+    };
+    const draw = () => R.render(S, cam);
+    const size = () => { W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; R.setSize(W, H, false); cam.aspect = W / H; const half = Math.max(3.05, 2.85 / cam.aspect), d = half / Math.tan(12 * Math.PI / 180); span = half * 2 * cam.aspect; disc.scale.setScalar(wide.matches ? .86 : .66); disc.position.y = wide.matches ? .5 : .1; cam.position.set(0, .45, d); cam.lookAt(0, -.28, 0); cam.updateProjectionMatrix(); pose(1); draw(); };
+    addEventListener('pointermove', e => { const b = stage.getBoundingClientRect(); px = Math.max(-1, Math.min(1, (e.clientX - b.left - W / 2) / (W * .45))); py = Math.max(-1, Math.min(1, (e.clientY - b.top - H * .4) / (H * .5))); if (still) { pose(1); draw(); } });
+    addEventListener('scroll', () => { if (still) { pose(1); draw(); } }, { passive: true });
+    addEventListener('welcomed', () => { waveAt = t + .3; });
+    const ray = new T.Raycaster(); stage.addEventListener('click', e => { const b = stage.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - b.left) / W * 2 - 1, y: 1 - (e.clientY - b.top) / H * 2 }, cam); const hit = toys.find(([, g]) => ray.intersectObject(g, true).length); if (hit) document.getElementById(hit[0]).scrollIntoView(); else waveAt = t; });
+    new IntersectionObserver(r => { seen = r[0].isIntersecting; }).observe(stage); new ResizeObserver(size).observe(stage); size();
+
+    // ---- skill balls: they gather in the middle and the pointer pushes them ----
+    const host = document.getElementById('balls'), B = make(host), Q = new T.Scene(), bc = new T.PerspectiveCamera(24, 1, 1, 80), balls = []; let bw = 1, bh = 1, bs = false; const hitP = new T.Vector3(99, 99, 0);
+    Q.add(new T.HemisphereLight('#fff0ea', '#7a2c50', .7)); { const l = new T.DirectionalLight('#fff3ea', .75); l.position.set(-4, 7, 9); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); Object.assign(l.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); l.shadow.normalBias = .04; Q.add(l); const k = new T.DirectionalLight('#ff4f8f', .8); k.position.set(5, -2, -3); Q.add(k); }
+    'React,JavaScript,HTML,CSS,Tailwind CSS,Framer Motion,Vite,Python,Java,C,C++,MySQL,Supabase,Git,GitHub,VS Code,FastAPI,Express,PostgreSQL,Prisma,WebSockets,OpenAI API'.split(',').forEach((name, i) => {
+      const [bg, fg] = [['#ff7347', '#240c1b'], ['#fff1ea', '#3a1230'], ['#a8325f', '#ffffff'], ['#fff1ea', '#a8325f'], ['#5a2347', '#ffd9cc']][i % 5];
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 1024, 512); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const words = name.split(' '), long = Math.max(...words.map(w => w.length)), fs = Math.min(104, 480 / long); g.font = '800 ' + fs + 'px "Schibsted Grotesk",system-ui,sans-serif'; for (const x of [256, 768]) words.forEach((w, j) => g.fillText(w, x, 256 + (j - (words.length - 1) / 2) * fs * 1.02));
+      const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; const r = .7 + Math.min(long, 9) * .028, o = new T.Mesh(new T.SphereGeometry(r, 48, 32), new T.MeshStandardMaterial({ map: tx, roughness: .35 })); o.castShadow = o.receiveShadow = true; Q.add(o);
+      const a = i * 2.4; balls.push({ o, r, p: new T.Vector3(Math.cos(a) * (1 + i * .22), Math.sin(a) * (1 + i * .12), Math.sin(i * 5) * .4), v: new T.Vector3(), w: i }); });
+    const d3 = new T.Vector3(); let sx = 1, sy = 1;
+    const push = (dt) => { for (const b of balls) { b.v.x -= b.p.x * dt * 3.2 * sx; b.v.y -= b.p.y * dt * 3.2 * sy; b.v.z -= b.p.z * dt * 45; d3.copy(b.p).sub(hitP); d3.z = 0; const l = d3.length(); if (l < 1.9) b.v.addScaledVector(d3.normalize(), (1.9 - l) * dt * 60); b.v.multiplyScalar(Math.pow(.12, dt)); b.p.addScaledVector(b.v, dt); }
+      for (let n = 0; n < 5; n++) for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) { const a = balls[i], b = balls[j]; d3.copy(b.p).sub(a.p); const l = d3.length() || .01, o = a.r + b.r + .03 - l; if (o > 0) { d3.multiplyScalar(o / l / 2); d3.z *= .3; a.p.sub(d3); b.p.add(d3); a.v.addScaledVector(d3, -1.2); b.v.addScaledVector(d3, 1.2); } }
+      for (const b of balls) { b.o.position.copy(b.p); b.o.rotation.set(-b.v.y * .05 + Math.sin(t + b.w) * .08, b.v.x * .05 + Math.sin(t * .8 + b.w * 2) * .16, 0); } };
+    const bsize = () => { bw = host.clientWidth; bh = host.clientHeight; if (!bw || !bh) return; B.setSize(bw, bh, false); bc.aspect = bw / bh; const half = Math.max(4.4, 4.9 / Math.sqrt(bc.aspect)); sx = bc.aspect > 1.2 ? .55 : 1; sy = bc.aspect > 1.2 ? 1.5 : 1; bc.position.set(0, 0, half / Math.tan(12 * Math.PI / 180)); bc.updateProjectionMatrix(); B.render(Q, bc); };
+    host.addEventListener('pointermove', e => { const b = host.getBoundingClientRect(), y = Math.tan(12 * Math.PI / 180) * bc.position.z; hitP.set(((e.clientX - b.left) / bw * 2 - 1) * y * bc.aspect, (1 - (e.clientY - b.top) / bh * 2) * y, 0); }); for (const n of ['pointerleave', 'pointerup', 'pointercancel']) host.addEventListener(n, () => hitP.set(99, 99, 0));
+    bsize(); for (let i = 0; i < 240; i++) push(1 / 60); bsize(); new IntersectionObserver(r => { bs = r[0].isIntersecting; }).observe(host); new ResizeObserver(bsize).observe(host);
+
+    const loop = (n) => { const dt = Math.min(.04, (n - last) / 1000 || 0); last = n; t += dt; if (!document.hidden) { if (seen) { pose(dt); draw(); } if (bs) { push(dt); B.render(Q, bc); } } requestAnimationFrame(loop); };
+    if (!still) requestAnimationFrame(loop);
+  }
+}
+</script>
+</body>
+</html>
